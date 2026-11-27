@@ -1,0 +1,10 @@
+{
+  "name": "sms-sender-v3-simulator",
+  "version": "1.0.0",
+  "description": "Simulator for the SMS sender API: returns 200 / 400 / 401 without sending anything",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
