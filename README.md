@@ -2,15 +2,47 @@
 
 A local stand-in for the SMS sender API, for integration testing. It does not send any SMS, it only validates the request and returns the same status codes as the real service.
 
-## Run
+## Quick start
 
-Pull the published image (amd64 and arm64):
+1. Pull the image:
+
+   ```bash
+   docker pull ghcr.io/mishoshalamberidze/sms-sender-v3-simulator:latest
+   ```
+
+2. Run it:
+
+   ```bash
+   docker run -d --name sms-sim -p 8090:8090 ghcr.io/mishoshalamberidze/sms-sender-v3-simulator:latest
+   ```
+
+3. Check it is up:
+
+   ```bash
+   curl http://localhost:8090/health
+   ```
+
+   Expected: `{"status":"ok"}`
+
+The endpoint is now available at `http://localhost:8090/send-sms`.
+
+If port 8090 is taken, map another one, e.g. `-p 9000:8090`, and use `http://localhost:9000/send-sms`.
+
+Stop and remove:
 
 ```bash
+docker rm -f sms-sim
+```
+
+Update to the latest version:
+
+```bash
+docker pull ghcr.io/mishoshalamberidze/sms-sender-v3-simulator:latest
+docker rm -f sms-sim
 docker run -d --name sms-sim -p 8090:8090 ghcr.io/mishoshalamberidze/sms-sender-v3-simulator:latest
 ```
 
-Or build from source:
+### Build from source (optional)
 
 ```bash
 git clone https://github.com/MishoShalamberidze/sms-sender-v3-simulator.git
@@ -18,15 +50,6 @@ cd sms-sender-v3-simulator
 docker build -t sms-sender-simulator .
 docker run -d --name sms-sim -p 8090:8090 sms-sender-simulator
 ```
-
-Or, if you received the image as a file:
-
-```bash
-docker load -i sms-sender-simulator.tar.gz
-docker run -d --name sms-sim -p 8090:8090 sms-sender-simulator:latest
-```
-
-The endpoint is then available at `http://localhost:8090/send-sms`.
 
 ## Configuration
 
