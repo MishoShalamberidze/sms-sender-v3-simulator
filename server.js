@@ -51,10 +51,8 @@ function validate(body) {
   } else if (!/^\d{9,15}$/.test(data.client_address.trim())) {
     errors.push('data.client_address must contain 9-15 digits');
   }
-  if (!isPlainObject(data.arguments)) {
-    errors.push('data.arguments is required and must be an object');
-  } else if (!isNonEmptyString(data.arguments.text)) {
-    errors.push('data.arguments.text is required');
+  if (!isPlainObject(data.arguments) || Object.keys(data.arguments).length === 0) {
+    errors.push('data.arguments is required and must be a non-empty object');
   }
   return errors;
 }
