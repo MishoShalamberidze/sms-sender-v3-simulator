@@ -4,7 +4,13 @@ A local stand-in for the SMS sender API, for integration testing. It does not se
 
 ## Run
 
-Build from source:
+Pull the published image (amd64 and arm64):
+
+```bash
+docker run -d --name sms-sim -p 8090:8090 ghcr.io/crystaldevge/sms-sender-v3-simulator:latest
+```
+
+Or build from source:
 
 ```bash
 git clone https://github.com/crystaldevge/sms-sender-v3-simulator.git
