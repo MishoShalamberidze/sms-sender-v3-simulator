@@ -48,8 +48,8 @@ function validate(body) {
   }
   if (!isNonEmptyString(data.client_address)) {
     errors.push('data.client_address is required');
-  } else if (!/^\d{9,15}$/.test(data.client_address.trim())) {
-    errors.push('data.client_address must contain 9-15 digits');
+  } else if (!/^5\d{8}$/.test(data.client_address.trim())) {
+    errors.push('data.client_address must be 9 digits starting with 5');
   }
   if (!isPlainObject(data.arguments) || Object.keys(data.arguments).length === 0) {
     errors.push('data.arguments is required and must be a non-empty object');

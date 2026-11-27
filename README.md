@@ -87,7 +87,7 @@ Validation rules:
 
 - `data.product_id` and `data.message_code` are required (any value is accepted).
 - `data.arguments` must be a non-empty object; its keys depend on the message template.
-- `data.client_address` must be 9 to 15 digits.
+- `data.client_address` must be 9 digits starting with 5 (e.g. `599020136`).
 
 `details` lists every field that failed validation.
 
